@@ -14,7 +14,8 @@ tags:
 ## yarn npm
 [参考1](https://www.jianshu.com/p/254794d5e741)
 [参考2](https://blog.csdn.net/u010881625/article/details/114541359)
-# yarn使用
+
+## yarn使用
 ```shell
 npm install -g yarn 
 

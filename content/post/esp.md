@@ -178,6 +178,8 @@ monitor_speed = 74880
 版本查看
 pio pkg list
 
+最新版本 https://github.com/platformio/platform-espressif32/releases
+
 ## esp32s3
 [嘉立创开发板](https://wiki.lckfb.com/zh-hans/esp32s3r8n8/)
 

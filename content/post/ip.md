@@ -30,7 +30,7 @@ tags:
 https://dns.icoa.cn/
 https://dns.iui.im/ipv6/
 
-## nat
+## nat 检测
 https://natchecker.com/zh
 
 ## 大全

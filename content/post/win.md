@@ -57,8 +57,12 @@ Business editions包括：企业版、教育版、专业版；
 ## 解压
 [winrar](http://www.winrar.com.cn)
 
-## ssh证书
+## ssh证书(路由器)
 ```shell
+# 访问
+ssh root@192.168.2.1
+ssh root@[xxxx::xxxx:xxxx:xxxx:xxxx]
+
 ssh-keygen -t rsa
 
 用户名/.ssh/id_rsa.pub

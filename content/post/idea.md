@@ -20,7 +20,8 @@ tags:
 
 [手工删除试用授权后重新试用](https://youwu.today/blog/jetbrains-evaluate-reset/)
 
-[使用ja-netfilter](https://www.nite07.com/jetbrains/)
+[使用ja-netfilter](https://www.nite07.com/jetbrains)
+https://3.jetbra.in
 
 ```text
 [URL]

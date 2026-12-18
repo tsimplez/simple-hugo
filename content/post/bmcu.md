@@ -45,7 +45,7 @@ BMCU先不和打印机连接, 先设置打印机
 
 拓竹A1打印机端 4P接口线序
 
-<img src="png/ams2.png" alt="ams2.png" height="160"> <img src="png/ams1.png" alt="ams1.png" height="160">
+<img src="/bmcu/ams2.png" alt="ams2.png" height="160"> <img src="/bmcu/ams1.png" alt="ams1.png" height="160">
 
 ## 扩展说明
 缓冲 就是 挤出机那个弹簧(有两个的或者一个弹簧的) 目的 给管道增加压力  减少打印机拉耗材的阻力

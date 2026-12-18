@@ -20,7 +20,8 @@ tags:
 - [交流群 1093447641 欢迎加入](https://qm.qq.com/q/hrK8NNwo6Y)
 - [BOM清单 https://b.242499.xyz/bmcu](https://b.242499.xyz/bmcu)
 - [仓库 https://github.com/tsimplez/bmcu-esp](https://github.com/tsimplez/bmcu-esp)
-- [pcb https://oshwhub.com/tz_simple/project_vsifmgrt](https://oshwhub.com/tz_simple/project_vsifmgrt)
+- [pcb(默认8色) https://oshwhub.com/tz_simple/project_vsifmgrt](https://oshwhub.com/tz_simple/project_vsifmgrt)
+- [pcb(默认6色) https://oshwhub.com/tz_simple/project_rbwzibow](https://oshwhub.com/tz_simple/project_rbwzibow)
 - [挤出机模型地址 https://makerworld.com.cn/zh/models/3120969](https://makerworld.com.cn/zh/models/3120969)
 
 团子 BMCU 是一套面向 3D 打印机的自动材料更换控制单元固件，实现了与 Bambu Lab 打印机的 BambuBus 通信协议
@@ -28,38 +29,30 @@ tags:
 > 本固件基于社区逆向工程实现，与 Bambu Lab 官方无关，仅供学习研究，非官方支持版本
 
 ## 烧录教程
-
-| 板型 | ESPHome Web 首次烧录 | BMCU 网页 OTA 更新 |
-| --- | --- | --- |
-| ESP32-S3（16 MB Flash、OPI PSRAM） | `esp32s3-*.factory.bin` | `esp32s3-*.bin` |
-| 合宙 ESP32-C3 经典款 / 简约款 | `esp32c3_air-*.factory.bin` | `esp32c3_air-*.bin` |
-
-ESPHome Web 手动选文件时会擦除 Flash 并从 `0x0` 写入；普通 `.bin` 只包含应用，不能用于这个烧录入口。已能正常启动且需要保留设置时，请使用 BMCU 网页 OTA
-
 1. 在 [Releases](https://github.com/tsimplez/bmcu-esp/releases) 下载对应板型的 `.factory.bin` 完整镜像
 2. 电脑使用typec连接好esp32
 3. 打开 [在线烧录网站](https://web.esphome.io)
 4. 点击连接 -> 左上角选择串行端口 -> 点击安装（在 准备首次使用 旁边） -> 选择下载好的固件安装就可以了
 5. 最后连接esp32 的 wifi（BMCU_xxxxxx）访问 [192.168.4.1](http://192.168.4.1) 或 [http://bmcu.local](http://bmcu.local)
 
-在 Web 管理页的「配网」中可切换「WiFi 指示灯」。关闭后，配网、连接和重连期间均保持熄灯。设置立即生效，重启或忘记网络后保留。旧配置默认开启，恢复出厂设置后重新开启
-
 ## 和打印机连接
-BMCU 先不和打印机连接 打印机
+BMCU先不和打印机连接, 先设置打印机
 1. AMS类型切换 AMS/AMS 2 Pro/AMS HT
-2. 版本需要 01.07.02.00
+2. A1版本需要 01.07.02.00
 
 (不然就第一次有效，后续打印会失败(具体可以看这个 https://github.com/jarczakpawel/BMCU-C-PJARCZAK/blob/main/bmcu-vs-firmware-locks.md))
 3. 都准备好后接线, 接线为【A - A】【B - B】【GND - GND】【24v - 24v】(这个24v可以不要，用数据线供电就行)
 
 拓竹A1打印机端 4P接口线序
 
-<img src="/bmcu/ams2.png" alt="ams2.png" height="160"> <img src="/bmcu/ams1.png" alt="ams1.png" height="160">
+<img src="png/ams2.png" alt="ams2.png" height="160"> <img src="png/ams1.png" alt="ams1.png" height="160">
 
 ## 扩展说明
-- 通道微动（每个通道一个，实现自吸和耗材在线检测、辅助进料）
-- 缓冲微动（设置在各电机处）辅助送料，减轻打印机压力(阻力变小，打印机更轻松的拉动耗材)并减少空打情况
-- 五通缓冲微动（和缓冲微动一样的原理，但是只有一个）打印机进料会导致五通下压，下压会触发微动开关并短暂启动电
+缓冲 就是 挤出机那个弹簧(有两个的或者一个弹簧的) 目的 给管道增加压力  减少打印机拉耗材的阻力
+
+- 进料微动（每个通道一个，实现自吸(辅助进料)和耗材在线检测）
+- 缓冲微动【主动缓冲,主动给管道增加压力】（设置在各电机处）辅助送料，减轻打印机压力(阻力变小，打印机更轻松的拉动耗材)并减少空打情况(实现有两种方式【霍尔】【微动】)
+- 五通缓冲微动【被动缓冲,只有在五通被拉下才启动电机】（和缓冲微动一样的原理，但是只有一个）打印机进料会导致五通下压，下压会触发微动开关并短暂启动电
 
 可在网页选择「压下补料一次」（默认）或「压住间歇补料」。两种方式共用进料时长；间歇模式在电机停下后等待设定的间隔，仍压着才启动下一轮，松开不打断已启动的一轮
 
@@ -123,18 +116,6 @@ BMCU 先不和打印机连接 打印机
   一般都是用来实现缓冲功能（可以减少对打印头的压力，打印机拉耗材更轻松）
   也可以用来实现耗材空打和检测（本项目就是）
 
-### 网页布局与日志
-
-- 页头「网页连接」同时显示当前模式（WebSocket 或 HTTP 轮询）与连接状态，点击可打开「网页设置」并定位到「网页通信方式」
-- 右上角「网页设置 → 布局方式」可选自动、水平优先或垂直，只保存在当前浏览器。自动在窗口宽度达到 1200 CSS 像素时并排，水平优先从 960 CSS 像素开始，低于该宽度仍用单列
-- 横排时状态、设置和日志都铺满窗口可用宽度。状态页左侧为「通道」，右侧上下排列「I2C 设备与温湿度」和「运行状态」；设置页左列为通信方式、I2C 总线和五通总微动，中列为通道配置，右列为 AMS 序列号与版本、设备操作
-- 日志页宽窗默认同时显示主板和 BambuBus 日志，也可单独查看一路；窄窗可点「同时显示」上下查看。两路各自筛选、滚动、清空和下载，同时显示不会开启 BambuBus 原始报文记录
-
-### Home Assistant 打印机状态
-
-- 在「选择打印机实体」中选择一台打印机，可填入同机的当前阶段、打印状态和挤出机耗材实体。找不到或有多项匹配的字段留空，也可手动调整；点「保存实体选择」才生效
-- 挤出机耗材状态可留空。保存 `binary_sensor.*_extruder_filament` 后，页头显示有料、无料或未知，只用于显示，不参与电机控制；升级保留原 HA 连接和两项打印状态实体
-
 ## 关于挤出机
 ### tt挤出机模型
 以下两种方案来自群内大佬【Ethan QQ: 12204597】
@@ -171,14 +152,27 @@ BMCU 先不和打印机连接 打印机
 
 ### 模块使用说明
 #### 关于 485 模块
-有点容易坏
-显示 固件和打印机不匹配是正常的
+成功和打印机连接后, 显示【固件与打印机不匹配】是正常的
 
-就亮一个灯，很多种情况可以触发 a b gnd(地)可以随便接,只要24v线不要搞错就可以
+- 有点容易坏
+- a b gnd(地)可以随便接,只要24v线不要搞错就可以
+- 正常情况是两个灯一起闪烁
+
+##### 就亮一个灯，很多种情况可以触发
 1. web中 io没配置对
 2. ab反了 有乱码日志
-3. 烧录多次固件有时候就这样 没日志 彻底断电再插
+3. 没日志(烧录多次固件有时候就这样) 彻底断电再插
 4. 485坏了 没日志
+
+##### 万用表测量485模块
+给模型上电后(vcc 5v,gnd),其他都不接的情况下,测得rx tx电压都是4.5v以上说明模块可能坏了
+
+- 正常通信的时候 485 【rx 5v】【tx 3.3】【B 0v】【A 3.8v】
+- rx tx配置正常 485不连打印机 的时候 485 【rx 5v】【tx 3.3】【B 0v】【A 4.5v】两个灯不亮
+- a b要是反了 日志现在没有乱码了 打印机重启会有一点点乱码
+- rx tx配置如果错误 485不连打印机 的时候 485 【rx 3.3v】【tx 5v】【B 0v】【A 4.5v】 两个灯不亮
+- 485不通电但是连接打印机 正常的时候 A 1.7 B 0v
+- 485不通电 就是打印机正常的时候 A 3.3 B 0v
 
 #### PCF8575 说明
 https://github.com/RobTillaart/PCF8575
@@ -273,6 +267,8 @@ n20电机声音比tt(130)电机小一点，所以力也小一点（不推荐）
 然后 天枢TTC 似乎是基于 BMCU-C-PJARCZAK 的 V9 PJarczak 2026/2/24 07:04 修改而来
 
 ### 其他
+ai aim wifi和屏幕使用的是esp32s3r8
+
 #### 最新版本支持（第一次打印有效）
 https://github.com/Le-Maxime/BMCU-U
 https://github.com/jarczakpawel/BMCU-Flasher

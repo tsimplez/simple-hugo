@@ -1,8 +1,7 @@
 团子大家族
 
 ## hugo更新地址
-[github](https://github.com/gohugoio/hugo/releases)
-最后一个 hugo_extended_withdeploy_0.157.0_windows-amd64
+[github](https://github.com/gohugoio/hugo/releases) 下载 hugo_extended_0.172.3_windows-amd64
 
 ## 更新主题
 

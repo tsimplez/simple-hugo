@@ -11,6 +11,9 @@
         ## Set to true if you have HTML content inside Markdown
         unsafe = true
 
+    [goldmark.parser]
+        autoHeadingIDType = "github-ascii"
+
 [tableOfContents]
     endLevel   = 4
     ordered    = true

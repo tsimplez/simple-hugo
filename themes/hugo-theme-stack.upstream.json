@@ -1,7 +1,7 @@
 {
-  "repository": "https://github.com/CaiJimmy/hugo-theme-stack.git",
-  "branch": "master",
-  "ref": "master",
-  "commit": "3e123a30b79b5d52a3a8e88a9dd678fcfd28e418",
-  "version": "v4.0.3"
+    "repository":  "https://github.com/CaiJimmy/hugo-theme-stack.git",
+    "branch":  "master",
+    "ref":  "master",
+    "commit":  "47070e3f9f45d8e1f70643357ff5c31eeaaab5a8",
+    "version":  "v4.0.4"
 }
